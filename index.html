@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>WCAG 2.2 Design Token &amp; CVD Studio | Shaikh Tanzeel Hussain</title>
+<meta name="description" content="Editable design-token palette studio with N×N WCAG 2.2 contrast matrix, live CVD colorblindness simulation, and CSS/Tailwind v4/W3C JSON exports.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#06090e;--slate:#0c131d;--panel:#111a27;--code:#070b11;--ink:#f6f1e7;--muted:#a8b2c2;--brass:#e8b86d;--cyan:#5ce1e6;--ok:#5dd39e;--warn:#f2c14e;--err:#ff6b6b;--line:rgba(168,178,194,.16);--bline:rgba(232,184,109,.35);--fd:'Cinzel',Georgia,serif;--fb:'Inter',system-ui,sans-serif;--fm:'JetBrains Mono',ui-monospace,monospace}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--fb);line-height:1.5}
+a{color:var(--brass);text-decoration:none}
+.top{position:sticky;top:0;z-index:20;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;padding:12px 20px;background:rgba(6,9,14,.92);border-bottom:1px solid var(--bline)}
+.brand{font-family:var(--fd);font-size:1.05rem}.badge{font-family:var(--fm);font-size:.68rem;padding:3px 8px;border:1px solid var(--bline);color:var(--brass);border-radius:2px}
+.btn{padding:7px 13px;font-family:var(--fm);font-size:.75rem;border:1px solid var(--line);background:var(--slate);color:var(--ink);border-radius:2px;cursor:pointer}
+.btn:hover,.btn.act{border-color:var(--brass);color:var(--brass)}.btn-p{background:linear-gradient(180deg,#f0c476,#c99746);color:#06090e;border-color:var(--brass);font-weight:600}
+main{width:min(1280px,calc(100% - 32px));margin:24px auto 48px}
+h1{font-family:var(--fd);margin:0 0 6px;font-size:clamp(1.5rem,2.6vw,2.1rem)}.sub{color:var(--muted);margin:0 0 18px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:4px;padding:16px 18px;margin-bottom:16px}
+.card h2{font-family:var(--fd);font-size:.96rem;color:var(--brass);margin:0 0 10px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px}
+.tok-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(195px,1fr));gap:10px}
+.tok{background:var(--slate);border:1px solid var(--line);padding:10px;border-radius:2px;display:flex;flex-direction:column;gap:6px;font-family:var(--fm);font-size:.74rem}
+.tok input[type=color]{width:100%;height:32px;border:0;background:none;cursor:pointer}
+.tok input[type=text]{background:var(--code);color:var(--ink);border:1px solid var(--line);padding:4px 6px;font-family:var(--fm);font-size:.74rem}
+.mx{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-family:var(--fm);font-size:.7rem}
+th,td{border:1px solid var(--line);padding:6px;text-align:center}
+textarea{width:100%;min-height:160px;background:var(--code);color:#e4ebf4;border:1px solid var(--line);padding:10px;font-family:var(--fm);font-size:.74rem}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:10px}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+  <filter id="cvd-d"><feColorMatrix type="matrix" values="0.625 0.375 0 0 0 0.7 0.3 0 0 0 0 0.3 0.7 0 0 0 0 0 1 0"/></filter>
+  <filter id="cvd-p"><feColorMatrix type="matrix" values="0.567 0.433 0 0 0 0.558 0.442 0 0 0 0 0.242 0.758 0 0 0 0 0 1 0"/></filter>
+  <filter id="cvd-t"><feColorMatrix type="matrix" values="0.95 0.05 0 0 0 0 0.433 0.567 0 0 0 0.475 0.525 0 0 0 0 0 1 0"/></filter>
+  <filter id="cvd-a"><feColorMatrix type="matrix" values="0.299 0.587 0.114 0 0 0.299 0.587 0.114 0 0 0.299 0.587 0.114 0 0 0 0 0 1 0"/></filter>
+</defs></svg>
+<header class="top">
+  <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap"><span class="brand">WCAG 2.2 DESIGN TOKEN STUDIO</span><span class="badge">PYTHON CLI + LIVE WEB APP</span></div>
+  <div style="display:flex;gap:8px;flex-wrap:wrap">
+    <a class="btn" href="https://github.com/tanzeelsk07/tanzeel-portfolio-vault">← Portfolio Vault</a>
+    <a class="btn" href="https://github.com/tanzeelsk07/wcag-design-token-studio">GitHub Source (wcag_audit.py)</a>
+  </div>
+</header>
+<main>
+  <h1>Design Token Contrast Matrix &amp; CVD Accessibility Studio</h1>
+  <p class="sub">Edit color tokens live, audit every foreground/background pair with exact WCAG 2.2 luminance math, test colorblindness filters, and export ready-to-paste CSS, Tailwind v4, or W3C Design Tokens JSON.</p>
+
+  <section class="card">
+    <h2>1. Palette Tokens
+      <span class="row" style="margin:0">
+        <button class="btn" id="pre-obs" type="button">Obsidian &amp; Brass</button>
+        <button class="btn" id="pre-ed" type="button">Light Editorial</button>
+        <button class="btn" id="pre-hc" type="button">High-Contrast Term</button>
+      </span>
+    </h2>
+    <div class="tok-grid" id="tok-grid"></div>
+  </section>
+
+  <section class="card">
+    <h2>2. Live Pairwise WCAG 2.2 Contrast Matrix (AAA ≥ 7.0 · AA ≥ 4.5 · AA-L ≥ 3.0)</h2>
+    <div class="mx" id="matrix"></div>
+  </section>
+
+  <section class="card">
+    <h2>3. Live Component &amp; Colorblindness (CVD) Preview
+      <span class="row" style="margin:0" id="cvd-bar">
+        <button class="btn act" data-f="none" type="button">Normal</button>
+        <button class="btn" data-f="url(#cvd-d)" type="button">Deuteranopia</button>
+        <button class="btn" data-f="url(#cvd-p)" type="button">Protanopia</button>
+        <button class="btn" data-f="url(#cvd-t)" type="button">Tritanopia</button>
+        <button class="btn" data-f="url(#cvd-a)" type="button">Achromatopsia</button>
+      </span>
+    </h2>
+    <div id="preview" style="padding:20px;border:1px solid var(--line);border-radius:3px;display:flex;gap:14px;flex-wrap:wrap;align-items:center"></div>
+  </section>
+
+  <section class="card">
+    <h2>4. Export Tokens
+      <span class="row" style="margin:0">
+        <button class="btn act" data-ex="css" type="button">CSS :root</button>
+        <button class="btn" data-ex="tw" type="button">Tailwind v4 @theme</button>
+        <button class="btn" data-ex="w3c" type="button">W3C Tokens JSON</button>
+        <button class="btn btn-p" id="copy-ex" type="button">Copy Export</button>
+      </span>
+    </h2>
+    <textarea id="export-out" readonly></textarea>
+  </section>
+</main>
+<script>
+const PRESETS = {
+  obs: {abyss:'#06090e',slate:'#0c131d',ivory:'#f6f1e7',brass:'#e8b86d',ember:'#ff6b35',cyan:'#5ce1e6'},
+  ed: {paper:'#faf8f4',card:'#ffffff',ink:'#14181f',accent:'#8b5e1a',danger:'#b42318',info:'#0f5b78'},
+  hc: {bg:'#000000',surface:'#111111',text:'#ffffff',gold:'#ffd60a',ok:'#30d158',cyan:'#64d2ff'}
+};
+let tokens = {...PRESETS.obs}, expFmt = 'css';
+function lum(hex){
+  const m = hex.replace('#','').match(/^([0-9a-f]{6})$/i); if(!m) return 0;
+  const rgb = [0,2,4].map(i => { const v = parseInt(m[1].slice(i,i+2),16)/255; return v<=0.03928 ? v/12.92 : Math.pow((v+0.055)/1.055,2.4); });
+  return 0.2126*rgb[0]+0.7152*rgb[1]+0.0722*rgb[2];
+}
+const ratio = (a,b) => { const x=lum(a), y=lum(b); return (Math.max(x,y)+0.05)/(Math.min(x,y)+0.05); };
+const grade = r => r>=7?'AAA':r>=4.5?'AA':r>=3?'AA-L':'FAIL';
+function render(){
+  const g = document.getElementById('tok-grid');
+  g.innerHTML = Object.entries(tokens).map(([k,v]) => `<div class="tok"><label>${k}</label><input type="color" data-ck="${k}" value="${v}"><input type="text" data-tk="${k}" value="${v}"></div>`).join('');
+  g.querySelectorAll('[data-ck]').forEach(el => el.oninput = () => { tokens[el.dataset.ck]=el.value; renderAll(); });
+  g.querySelectorAll('[data-tk]').forEach(el => el.oninput = () => { if(/^#[0-9a-f]{6}$/i.test(el.value)){ tokens[el.dataset.tk]=el.value; renderAll(); } });
+  renderAll();
+}
+function renderAll(){
+  const ks = Object.keys(tokens);
+  let html = '<table><thead><tr><th>FG \\ BG</th>' + ks.map(k => `<th>${k}</th>`).join('') + '</tr></thead><tbody>';
+  ks.forEach(fg => {
+    html += `<tr><th>${fg}</th>` + ks.map(bg => {
+      if(fg===bg) return '<td style="opacity:.3">—</td>';
+      const r = ratio(tokens[fg], tokens[bg]), gr = grade(r);
+      return `<td style="background:${tokens[bg]};color:${tokens[fg]}"><strong>${r.toFixed(1)}</strong><br>${gr}</td>`;
+    }).join('') + '</tr>';
+  });
+  document.getElementById('matrix').innerHTML = html + '</tbody></table>';
+  const [b0,b1,t0,a0,a1,a2] = Object.values(tokens);
+  const pv = document.getElementById('preview');
+  pv.style.background = b0; pv.style.color = t0;
+  pv.innerHTML = `<div style="background:${b1};padding:14px 18px;border:1px solid ${a0};border-radius:3px"><strong style="color:${a0}">◆ Featured Card</strong><p style="margin:6px 0;color:${t0}">Live token typography preview on surface.</p><span style="background:${a0};color:${b0};padding:5px 10px;font-weight:600;border-radius:2px">Primary Action</span></div><div style="border-left:3px solid ${a1};padding:8px 12px;background:${b1};color:${t0}">▲ Status Warning / Accent</div><div style="border-left:3px solid ${a2};padding:8px 12px;background:${b1};color:${t0}">● Informational Cue</div>`;
+  const entries = Object.entries(tokens);
+  document.getElementById('export-out').value = expFmt==='css'
+    ? `:root {\n${entries.map(([k,v])=>`  --color-${k}: ${v};`).join('\n')}\n}`
+    : expFmt==='tw'
+    ? `@theme {\n${entries.map(([k,v])=>`  --color-${k}: ${v};`).join('\n')}\n}`
+    : JSON.stringify(Object.fromEntries(entries.map(([k,v])=>[k,{$value:v,$type:'color'}])), null, 2);
+}
+document.getElementById('pre-obs').onclick=()=>{tokens={...PRESETS.obs};render();};
+document.getElementById('pre-ed').onclick=()=>{tokens={...PRESETS.ed};render();};
+document.getElementById('pre-hc').onclick=()=>{tokens={...PRESETS.hc};render();};
+document.querySelectorAll('#cvd-bar .btn').forEach(b=>b.onclick=()=>{document.querySelectorAll('#cvd-bar .btn').forEach(x=>x.classList.toggle('act',x===b));document.getElementById('preview').style.filter=b.dataset.f;});
+document.querySelectorAll('[data-ex]').forEach(b=>b.onclick=()=>{expFmt=b.dataset.ex;document.querySelectorAll('[data-ex]').forEach(x=>x.classList.toggle('act',x===b));renderAll();});
+document.getElementById('copy-ex').onclick=()=>navigator.clipboard?.writeText(document.getElementById('export-out').value);
+render();
+</script>
+</body>
+</html>

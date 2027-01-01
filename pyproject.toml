@@ -1,0 +1,18 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "wcag-design-token-studio"
+version = "2.0.0"
+description = "WCAG 2.2 contrast matrix, auto-shade AA fixer, CVD simulator, and multi-platform token exporter CLI + Web UI."
+readme = "README.md"
+license = { text = "MIT" }
+requires-python = ">=3.11"
+authors = [{ name = "Shaikh Tanzeel Hussain", email = "shaikhtanzeel21@gmail.com" }]
+
+[project.scripts]
+token-studio = "token_studio.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
